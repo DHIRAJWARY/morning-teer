@@ -1,0 +1,380 @@
+:root {
+  --blue: #8ed3f7;
+  --teal: #43c9b8;
+  --coral: #ff705e;
+  --ink: #222;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: #eee;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page {
+  width: min(100%, 420px);
+  margin: 16px auto 32px;
+  background: #fff;
+  min-height: calc(100vh - 48px);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+}
+
+.main-header {
+  min-height: 52px;
+  background: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border-bottom: 1px solid rgba(23, 44, 53, 0.15);
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.back-link {
+  text-decoration: none;
+  font-size: 20px;
+  line-height: 1;
+  color: #172c35;
+  font-weight: bold;
+  padding: 4px 6px;
+}
+
+.main-header h1,
+.brand-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: #172c35;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.live-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  margin-bottom: 2px;
+}
+
+.live-dot {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  background: #f00;
+  border-radius: 50%;
+  animation: liveBlink 1s infinite;
+}
+
+.live-text {
+  color: #f00;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+@keyframes liveBlink {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 8px #f00;
+  }
+  50% {
+    opacity: 0.2;
+    box-shadow: none;
+  }
+}
+
+.main-container {
+  padding: 0 12px 16px;
+}
+
+.results-section {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.date-display {
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 8px 0;
+  color: var(--ink);
+}
+
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  text-align: center;
+  border: 1px solid #222;
+}
+
+.result-table th {
+  background: #f7f7f7;
+  color: var(--ink);
+  padding: 8px 6px;
+  font-size: 14px;
+  font-weight: bold;
+  border: 1px solid #222;
+}
+
+.round-names {
+  background: var(--teal);
+  font-weight: bold;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.round-names td {
+  padding: 6px 4px;
+  border: 1px solid #222;
+}
+
+.round-numbers td {
+  font-size: 24px;
+  font-weight: bold;
+  padding: 10px 4px;
+  border: 1px solid #222;
+  color: var(--ink);
+}
+
+/* 3x3 GRID SYSTEM */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.card {
+  min-height: 95px;
+  border: 0;
+  border-radius: 5px;
+  color: #fff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px 4px;
+  font-weight: bold;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  transition: transform 0.12s ease;
+}
+
+.card:active {
+  transform: scale(0.96);
+}
+
+.card .icon {
+  font-size: 28px;
+  line-height: 1;
+  min-height: 32px;
+  display: grid;
+  place-items: center;
+}
+
+.card p {
+  margin: 0;
+  font-size: 10px;
+  font-weight: bold;
+  color: #fff;
+  line-height: 1.15;
+}
+
+/* TILE COLORS */
+.card-orange {
+  background-color: var(--coral);
+}
+
+.card-dark-teal {
+  background-color: #4c4a38;
+}
+
+.card-brown {
+  background-color: #35c7b6;
+}
+
+.card-teal {
+  background-color: #35c7b6;
+}
+
+.card-light-teal {
+  background-color: #25aeb7;
+}
+
+.card-pink {
+  background-color: #e90078;
+}
+
+.card-white {
+  background-color: #fff;
+  border: 2px solid #e3a05d;
+  color: #1f5360;
+}
+
+.card-white .deal-text {
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #1f5360;
+}
+
+.card-white-border {
+  background-color: #fff;
+  border: 1px solid #ddd;
+}
+
+.card-white-border p {
+  color: #555;
+}
+
+/* FOOTER STRIP */
+.footer-strip {
+  background-color: #ddd;
+  padding: 12px 10px;
+  margin-top: 14px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.footer-strip > a {
+  color: #001a99;
+  text-decoration: underline;
+  font-size: 12px;
+  display: block;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.footer-links a {
+  color: #001a99;
+  text-decoration: underline;
+}
+
+/* SUBPAGES: COMMON, DREAM & PREVIOUS RESULTS */
+.common-badge-box {
+  padding: 12px 8px;
+  border-top: 1px solid #222;
+}
+
+.common-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.common-value {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.back-btn {
+  width: 100%;
+  background: #263e50;
+  color: #fff;
+  border: 0;
+  padding: 11px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.search-box {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 12px 0;
+  border: 1px solid #222;
+  border-radius: 4px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.dream-table,
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 12px;
+  text-align: center;
+  border: 1px solid #222;
+}
+
+.dream-table th,
+.history-table th {
+  background: var(--teal);
+  color: #172c35;
+  padding: 8px 4px;
+  border: 1px solid #222;
+  font-weight: bold;
+}
+
+.dream-table td,
+.history-table td {
+  padding: 8px 4px;
+  border: 1px solid #ccc;
+}
+
+.dream-table td:first-child {
+  text-align: left;
+}
+
+.dream-table tr:nth-child(even),
+.history-table tr:nth-child(even) {
+  background: #f1f8fa;
+}
+
+.num-cell {
+  font-weight: bold;
+  color: #c93b2b;
+}
+
+.he-cell {
+  font-weight: bold;
+  color: #175c54;
+}
+
+.badge-confirmed {
+  background-color: #e8f5e9;
+  color: #155724;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: bold;
+  border: 1px solid #2e7d32;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot {
+    animation: none;
+  }
+}
